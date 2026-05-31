@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preview CBT - Environmental Health Officers' Cadre CBT Mock Examinations</title>
+  <style>
+:root{
+  --bg:#08150f;
+  --bg-2:#0d2018;
+  --panel:rgba(255,255,255,.08);
+  --panel-2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --text:#ecfff6;
+  --muted:#b6d8c5;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --emerald:#10b981;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --danger:#ef4444;
+  --grey:#6b7280;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#06100b 30%,#08150f 100%);color:var(--text)}
+body{min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none !important}
+.shell{max-width:1320px;margin:0 auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(34,197,94,.12),rgba(59,130,246,.14));
+  border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.5rem)}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.credit{margin-top:12px;font-size:.95rem;color:#d8fff0}
+.grid{display:grid;gap:20px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px)
+}
+.dashboard{
+  position:sticky;top:12px;z-index:20;display:grid;gap:12px;
+  grid-template-columns:repeat(4,minmax(0,1fr)) auto;
+  align-items:center;margin:16px 0
+}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px;min-height:82px}
+.metric .label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.metric .value{font-weight:700;font-size:1.05rem;line-height:1.25}
+.timerBox{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25)}
+.finishBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:16px 18px;font-weight:800;min-height:82px;box-shadow:var(--shadow)}
+.finishBtn:disabled{opacity:.5;cursor:not-allowed}
+.questionCard{min-height:400px}
+.questionPrompt{font-size:1.15rem;line-height:1.7;margin:0 0 18px}
+.optionList{display:grid;gap:12px}
+.option{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s ease
+}
+.option:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+.option input{margin-top:4px;accent-color:var(--emerald)}
+.option.selected{border-color:rgba(34,197,94,.55);background:rgba(16,185,129,.12)}
+.navRow{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.navBtn,.ghostBtn,.primaryBtn,.dangerBtn{
+  border-radius:16px;padding:13px 18px;font-weight:700
+}
+.navBtn,.ghostBtn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.primaryBtn{background:linear-gradient(135deg,var(--emerald),var(--green));color:#fff}
+.dangerBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+.palette{position:sticky;top:116px}
+.paletteGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pill{
+  width:100%;aspect-ratio:1;border-radius:14px;font-weight:800;color:#fff;border:1px solid transparent;background:var(--grey)
+}
+.pill.current{background:var(--blue)}
+.pill.answered{background:var(--green)}
+.pill.visited{background:var(--yellow);color:#1f2937}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legendItem{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.visited{background:var(--yellow)}
+.dot.answered{background:var(--green)}
+.dot.current{background:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text)
+}
+.notice{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted)}
+.notice strong{color:var(--text)}
+.statusRow{display:flex;flex-wrap:wrap;gap:10px}
+.resultGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.resultMetric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.resultMetric h3{margin:0;color:var(--muted);font-size:.86rem}
+.resultMetric p{margin:10px 0 0;font-size:1.35rem;font-weight:800}
+.reviewItem{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:14px}
+.reviewItem h4{margin:0 0 12px;font-size:1rem}
+.choiceTag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 8px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.choiceTag.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4)}
+.choiceTag.wrong{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+.choiceTag.missed{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.4);color:#fde68a}
+.banner{
+  margin-top:16px;padding:18px 20px;border-radius:18px;border:1px solid rgba(239,68,68,.3);
+  background:rgba(239,68,68,.12);font-weight:700
+}
+.modalBackdrop{
+  position:fixed;inset:0;background:rgba(3,7,5,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100
+}
+.modal{
+  width:min(560px,100%);background:#0c1d16;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)
+}
+.modal h3{margin-top:0}
+.modalActions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.small{font-size:.88rem;color:var(--muted)}
+.footerNote{padding:16px 0 40px;color:var(--muted);text-align:center}
+.lockView{text-align:center;padding:40px 20px}
+.lockView h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:8px}
+@media (max-width: 1024px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static}
+}
+@media (max-width: 820px){
+  .dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finishBtn{grid-column:1/-1}
+  .authGrid,.resultGrid{grid-template-columns:1fr}
+}
+</style>
+  <script src="./questions-bank.js"></script>
+  <script>
+    window.APP_CONFIG = {
+  "mode": "preview",
+  "storageKey": "eho_mock_preview_v1",
+  "platformHeader": "Emerald Digital Academy Premium CBT",
+  "courseTitle": "Environmental Health Officers' Cadre CBT Mock Examinations",
+  "createdBy": "Your Name",
+  "poweredBy": "Powered by Emerald Digital Academy in partnership with Team Catalyst",
+  "candidateMinutes": 25,
+  "reviewMinutes": 5,
+  "sessionPassword": "EDA-PREVIEW-2026",
+  "maxAttempts": 20
+};
+  </script>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <span class="badge" id="modeBadge"></span>
+      <h1 id="appTitle"></h1>
+      <p id="courseTitle"></p>
+      <div class="credit">Created by: <span id="createdBy"></span></div>
+      <div class="credit small" id="poweredBy"></div>
+    </section>
+
+    <section id="landing" class="card" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge" id="sessionMode"></span>
+        <span class="badge">Candidate Timer: <strong>&nbsp;<span id="candidateMinutes"></span> minutes</strong></span>
+        <span class="badge">Review Window: <strong>&nbsp;<span id="reviewMinutes"></span> minutes</strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong>Exam dashboard rules:</strong> timer is sticky, questions randomize within the chosen grade level, options randomize while answer mapping stays correct, and answers auto-save on this device/browser.
+      </div>
+      <div class="notice" style="margin-top:14px" id="windowInfo"></div>
+      <div class="notice" style="margin-top:14px" id="attemptInfo"></div>
+      <div class="authGrid" style="margin-top:18px">
+        <div class="field">
+          <label for="candidateName">Candidate full name</label>
+          <input id="candidateName" type="text" placeholder="Enter full name" />
+        </div>
+        <div class="field">
+          <label for="sessionPassword">Session password</label>
+          <input id="sessionPassword" type="password" placeholder="Enter session password" />
+        </div>
+        <div class="field">
+          <label for="gradeLevel">Select grade level</label>
+          <select id="gradeLevel">
+            <option value="">Choose grade level</option>
+            <option value="GL 7-10">GL 7–10</option>
+            <option value="GL 12-14">GL 12–14</option>
+            <option value="GL 15-16">GL 15–16</option>
+          </select>
+        </div>
+        <div class="field" style="align-self:end">
+          <button class="primaryBtn" id="startBtn">Start Test</button>
+        </div>
+      </div>
+      <div id="landingMessage"></div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="dashboard">
+        <div class="metric"><span class="label">Candidate Name</span><div class="value" id="candidateMetric"></div></div>
+        <div class="metric"><span class="label">Selected Grade Level</span><div class="value" id="gradeMetric"></div></div>
+        <div class="metric"><span class="label">Question Progress</span><div class="value" id="progressMetric"></div></div>
+        <div class="metric timerBox"><span class="label">Countdown Timer</span><div class="value" id="timer">25:00</div></div>
+        <button class="finishBtn" id="finishBtn">Finish Exam</button>
+      </div>
+
+      <div class="grid layout">
+        <section class="card questionCard">
+          <p class="questionPrompt" id="questionPrompt"></p>
+          <div class="optionList" id="optionList"></div>
+          <div class="navRow">
+            <button class="navBtn" id="prevBtn">Previous</button>
+            <button class="navBtn" id="nextBtn">Next</button>
+          </div>
+        </section>
+
+        <aside class="card palette">
+          <h3 style="margin-top:0">Question Palette</h3>
+          <div class="paletteGrid" id="paletteGrid"></div>
+          <div class="legend">
+            <div class="legendItem"><span class="dot"></span> Not Visited</div>
+            <div class="legendItem"><span class="dot visited"></span> Visited</div>
+            <div class="legendItem"><span class="dot answered"></span> Answered</div>
+            <div class="legendItem"><span class="dot current"></span> Current</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultView" class="card hidden" style="margin-top:16px">
+      <div class="statusRow">
+        <span class="badge">Candidate: <strong>&nbsp;<span id="resultName"></span></strong></span>
+        <span class="badge">Grade Level: <strong>&nbsp;<span id="resultGrade"></span></strong></span>
+        <span class="badge">Raw Score: <strong>&nbsp;<span id="resultScore"></span></strong></span>
+        <span class="badge">Performance: <strong>&nbsp;<span id="resultClass"></span></strong></span>
+      </div>
+      <div class="notice" style="margin-top:16px">
+        <strong id="resultTrigger"></strong>
+        <div class="small" id="reviewMeta" style="margin-top:8px"></div>
+        <div id="reviewCountdownWrap" class="small hidden" style="margin-top:8px">
+          Review time left: <strong><span id="reviewCountdown"></span></strong>
+        </div>
+      </div>
+      <div class="resultGrid" style="margin-top:18px">
+        <div class="resultMetric"><h3>Percentage</h3><p id="resultPercent"></p></div>
+        <div class="resultMetric"><h3>Correct</h3><p id="metricCorrect"></p></div>
+        <div class="resultMetric"><h3>Wrong</h3><p id="metricWrong"></p></div>
+        <div class="resultMetric"><h3>Unanswered</h3><p id="metricUnanswered"></p></div>
+        <div class="resultMetric"><h3>Submitted</h3><p id="metricSubmitted" style="font-size:1rem"></p></div>
+      </div>
+      <button class="primaryBtn hidden" id="restartPreview" style="margin-top:18px">Restart Preview</button>
+      <div id="reviewList" style="margin-top:18px"></div>
+    </section>
+
+    <section id="lockView" class="card lockView hidden" style="margin-top:16px">
+      <h2 id="lockTitle"></h2>
+      <p id="lockMessage" class="small"></p>
+    </section>
+
+    <div id="submitModal" class="modalBackdrop hidden">
+      <div class="modal">
+        <h3>Confirm Submission</h3>
+        <p class="small">Review this summary before final submission.</p>
+        <div class="kv"><span>Total Questions</span><strong id="summaryTotal"></strong></div>
+        <div class="kv"><span>Answered Questions</span><strong id="summaryAnswered"></strong></div>
+        <div class="kv"><span>Unanswered Questions</span><strong id="summaryUnanswered"></strong></div>
+        <div class="kv"><span>Time Remaining</span><strong id="summaryTime"></strong></div>
+        <div class="modalActions">
+          <button class="ghostBtn" id="closeModalBtn">Return to Exam</button>
+          <button class="dangerBtn" id="confirmSubmitBtn">Submit Examination</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footerNote">Emerald Digital Academy in partnership with Team Catalyst.</p>
+  </main>
+  <script>
+const APP = {
+  config: window.APP_CONFIG,
+  mode: window.APP_CONFIG.mode,
+  bank: window.QUESTION_BANK,
+  key: `eda_${window.APP_CONFIG.storageKey}`,
+  state: null,
+  timerId: null,
+  reviewTimerId: null,
+};
+
+const $ = (id) => document.getElementById(id);
+const nowMs = () => Date.now();
+const addMinutes = (ms, minutes) => ms + minutes * 60 * 1000;
+const shuffle = (items) => {
+  const arr = items.map(item => ({...item}));
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+const formatTime = (ms) => {
+  const safe = Math.max(0, ms);
+  const total = Math.floor(safe / 1000);
+  const minutes = String(Math.floor(total / 60)).padStart(2, "0");
+  const seconds = String(total % 60).padStart(2, "0");
+  return `${minutes}:${seconds}`;
+};
+const formatDateTime = (ms) => {
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString();
+};
+const percent = (n, total) => total ? Math.round((n / total) * 100) : 0;
+const classify = (scorePct) => {
+  if (scorePct >= 80) return "Excellent";
+  if (scorePct >= 70) return "Very Good";
+  if (scorePct >= 60) return "Good";
+  if (scorePct >= 50) return "Fair";
+  return "Needs Improvement";
+};
+
+function saveState() {
+  localStorage.setItem(APP.key, JSON.stringify(APP.state));
+}
+
+function loadState() {
+  const raw = localStorage.getItem(APP.key);
+  if (!raw) return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+function getQuestionBank(gradeLevel) {
+  return APP.bank[gradeLevel] || [];
+}
+
+function randomizeQuestion(question, index) {
+  const taggedOptions = question.options.map((text, optionIndex) => ({
+    text,
+    originalLetter: ["A", "B", "C", "D"][optionIndex],
+  }));
+  const shuffledOptions = shuffle(taggedOptions);
+  return {
+    id: question.id,
+    displayId: index + 1,
+    gradeLevel: question.gradeLevel,
+    question: question.question,
+    explanation: question.explanation,
+    shuffledOptions,
+    correctOptionIndex: shuffledOptions.findIndex(opt => opt.originalLetter === question.correctAnswer),
+  };
+}
+
+function buildSessionQuestions(gradeLevel) {
+  const source = getQuestionBank(gradeLevel);
+  if (source.length !== 50) throw new Error(`Expected 50 questions for ${gradeLevel}, found ${source.length}.`);
+  return shuffle(source).map((q, index) => randomizeQuestion(q, index));
+}
+
+function computeEndTime(startedAt) {
+  const candidateEnd = addMinutes(startedAt, APP.config.candidateMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(candidateEnd, new Date(APP.config.hardCutoff).getTime());
+  }
+  return candidateEnd;
+}
+
+function computeReviewEnd(submittedAt) {
+  const base = addMinutes(submittedAt, APP.config.reviewMinutes);
+  if (APP.mode === "premium" && APP.config.hardCutoff) {
+    return Math.min(base, new Date(APP.config.hardCutoff).getTime());
+  }
+  return base;
+}
+
+function withinPremiumWindow() {
+  if (APP.mode !== "premium") return true;
+  const current = nowMs();
+  const start = new Date(APP.config.examStartTime).getTime();
+  const cutoff = new Date(APP.config.hardCutoff).getTime();
+  return current >= start && current < cutoff;
+}
+
+function premiumExpired() {
+  return APP.mode === "premium" && nowMs() >= new Date(APP.config.hardCutoff).getTime();
+}
+
+function attemptsUsed() {
+  return Number(localStorage.getItem(`${APP.key}_attempts`) || "0");
+}
+
+function incrementAttempts() {
+  const next = attemptsUsed() + 1;
+  localStorage.setItem(`${APP.key}_attempts`, String(next));
+  return next;
+}
+
+function clearPreviewSession() {
+  localStorage.removeItem(APP.key);
+}
+
+function renderLanding(message = "") {
+  $("landing").classList.remove("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("landingMessage").innerHTML = message || "";
+  $("attemptInfo").textContent = APP.mode === "preview"
+    ? `Attempts used: ${attemptsUsed()} / ${APP.config.maxAttempts}`
+    : "One attempt only";
+  $("sessionMode").textContent = APP.mode === "preview" ? "Preview Mode" : "Premium Live Mode";
+  $("windowInfo").textContent = APP.mode === "preview"
+    ? "Preview allows up to 20 attempts. No absolute session lock is enforced."
+    : `Live access window: ${APP.config.examStartTime} to ${APP.config.hardCutoff}`;
+}
+
+function renderLock(title, message) {
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.remove("hidden");
+  $("lockTitle").textContent = title;
+  $("lockMessage").textContent = message;
+}
+
+function initFreshState() {
+  APP.state = {
+    version: 1,
+    mode: APP.mode,
+    courseTitle: APP.config.courseTitle,
+    createdBy: APP.config.createdBy,
+    attemptNumber: APP.mode === "preview" ? incrementAttempts() : 1,
+    examCompleted: false,
+    gradeLevel: "",
+    candidateName: "",
+    startedAt: null,
+    endAt: null,
+    submittedAt: null,
+    reviewEndAt: null,
+    currentIndex: 0,
+    answers: {},
+    visited: {},
+    questions: [],
+  };
+  saveState();
+}
+
+function startExam() {
+  const name = $("candidateName").value.trim();
+  const gradeLevel = $("gradeLevel").value;
+  const password = $("sessionPassword").value.trim();
+
+  if (!name || !gradeLevel || !password) {
+    return renderLanding(`<div class="banner">Please enter full name, grade level, and session password.</div>`);
+  }
+  if (password !== APP.config.sessionPassword) {
+    return renderLanding(`<div class="banner">Invalid session password.</div>`);
+  }
+  if (APP.mode === "preview" && attemptsUsed() >= APP.config.maxAttempts) {
+    return renderLock("Preview limit reached", `This preview has already been used ${APP.config.maxAttempts} times on this device/browser.`);
+  }
+  if (APP.mode === "premium") {
+    if (premiumExpired()) {
+      return renderLock("This CBT session has expired.", "The official hard cutoff time has passed.");
+    }
+    if (!withinPremiumWindow()) {
+      return renderLanding(`<div class="banner">This premium session is not currently open. It becomes active at ${APP.config.examStartTime}.</div>`);
+    }
+    const existing = loadState();
+    if (existing?.examCompleted) {
+      return renderLock("This attempt has already been used.", "A completed premium attempt cannot be reopened or restarted.");
+    }
+  }
+
+  initFreshState();
+  APP.state.candidateName = name;
+  APP.state.gradeLevel = gradeLevel;
+  APP.state.questions = buildSessionQuestions(gradeLevel);
+  APP.state.startedAt = nowMs();
+  APP.state.endAt = computeEndTime(APP.state.startedAt);
+  APP.state.visited[0] = true;
+  saveState();
+  renderExam();
+}
+
+function answeredCount() {
+  return Object.keys(APP.state.answers).length;
+}
+
+function unansweredCount() {
+  return APP.state.questions.length - answeredCount();
+}
+
+function currentQuestion() {
+  return APP.state.questions[APP.state.currentIndex];
+}
+
+function paletteStatus(index) {
+  if (index === APP.state.currentIndex) return "current";
+  if (APP.state.answers[index] !== undefined) return "answered";
+  if (APP.state.visited[index]) return "visited";
+  return "notVisited";
+}
+
+function goToQuestion(index) {
+  APP.state.currentIndex = index;
+  APP.state.visited[index] = true;
+  saveState();
+  renderExam();
+}
+
+function selectAnswer(index) {
+  APP.state.answers[APP.state.currentIndex] = index;
+  saveState();
+  renderExam();
+}
+
+function submitExam(trigger = "manual") {
+  if (APP.state.examCompleted) return;
+  APP.state.examCompleted = true;
+  APP.state.submittedAt = nowMs();
+  APP.state.reviewEndAt = APP.mode === "premium" ? computeReviewEnd(APP.state.submittedAt) : null;
+  if (APP.mode === "premium") {
+    APP.state.completedLock = true;
+  }
+  saveState();
+  closeModal();
+  renderResults(trigger);
+}
+
+function scoreSession() {
+  let correct = 0;
+  const items = APP.state.questions.map((question, index) => {
+    const selectedIndex = APP.state.answers[index];
+    const isCorrect = selectedIndex === question.correctOptionIndex;
+    if (isCorrect) correct += 1;
+    return {
+      index,
+      question,
+      selectedIndex,
+      isCorrect,
+      unanswered: selectedIndex === undefined,
+    };
+  });
+  const wrong = items.filter(item => !item.unanswered && !item.isCorrect).length;
+  const unanswered = items.filter(item => item.unanswered).length;
+  const scorePct = percent(correct, APP.state.questions.length);
+  return { correct, wrong, unanswered, scorePct, classification: classify(scorePct), items };
+}
+
+function updateTimerText() {
+  if (!$("timer")) return;
+  const timeLeft = APP.state.examCompleted ? 0 : APP.state.endAt - nowMs();
+  $("timer").textContent = formatTime(timeLeft);
+  if (!$("timeRemainingText")) return;
+  $("timeRemainingText").textContent = formatTime(timeLeft);
+}
+
+function tick() {
+  if (!APP.state) return;
+  if (APP.mode === "premium" && premiumExpired()) {
+    if (!APP.state.examCompleted) {
+      submitExam("hard-cutoff");
+      return;
+    }
+    renderLock("This CBT session has expired.", "The review window and session access are now closed.");
+    return;
+  }
+  if (!APP.state.examCompleted) {
+    updateTimerText();
+    if (nowMs() >= APP.state.endAt) {
+      submitExam("timer");
+      return;
+    }
+  }
+}
+
+function bindExamActions() {
+  $("prevBtn").onclick = () => goToQuestion(Math.max(0, APP.state.currentIndex - 1));
+  $("nextBtn").onclick = () => goToQuestion(Math.min(APP.state.questions.length - 1, APP.state.currentIndex + 1));
+  $("finishBtn").onclick = () => openSubmitModal();
+}
+
+function renderExam() {
+  $("landing").classList.add("hidden");
+  $("resultView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("examView").classList.remove("hidden");
+
+  $("candidateMetric").textContent = APP.state.candidateName;
+  $("gradeMetric").textContent = APP.state.gradeLevel;
+  $("progressMetric").textContent = `${answeredCount()}/${APP.state.questions.length} Answered`;
+  updateTimerText();
+
+  const q = currentQuestion();
+  $("questionPrompt").textContent = q.question;
+  const optionsHtml = q.shuffledOptions.map((option, index) => {
+    const checked = APP.state.answers[APP.state.currentIndex] === index ? "checked" : "";
+    const selected = checked ? "selected" : "";
+    return `
+      <label class="option ${selected}">
+        <input type="radio" name="answer" value="${index}" ${checked}>
+        <div>
+          <strong>${String.fromCharCode(65 + index)}.</strong>
+          <span>${option.text}</span>
+        </div>
+      </label>`;
+  }).join("");
+  $("optionList").innerHTML = optionsHtml;
+  [...document.querySelectorAll('input[name="answer"]')].forEach(input => {
+    input.addEventListener("change", (event) => selectAnswer(Number(event.target.value)));
+  });
+
+  $("prevBtn").disabled = APP.state.currentIndex === 0;
+  $("nextBtn").disabled = APP.state.currentIndex === APP.state.questions.length - 1;
+
+  $("paletteGrid").innerHTML = APP.state.questions.map((_, index) => {
+    const status = paletteStatus(index);
+    const className = status === "notVisited" ? "" : status;
+    return `<button class="pill ${className}" data-index="${index}">${index + 1}</button>`;
+  }).join("");
+  [...document.querySelectorAll(".pill")].forEach(button => {
+    button.addEventListener("click", () => goToQuestion(Number(button.dataset.index)));
+  });
+
+  bindExamActions();
+  clearInterval(APP.timerId);
+  APP.timerId = setInterval(tick, 1000);
+}
+
+function openSubmitModal() {
+  const unanswered = unansweredCount();
+  $("summaryTotal").textContent = APP.state.questions.length;
+  $("summaryAnswered").textContent = answeredCount();
+  $("summaryUnanswered").textContent = unanswered;
+  $("summaryTime").textContent = formatTime(APP.state.endAt - nowMs());
+  $("submitModal").classList.remove("hidden");
+}
+
+function closeModal() {
+  $("submitModal").classList.add("hidden");
+}
+
+function renderResults(trigger = "manual") {
+  clearInterval(APP.timerId);
+  const summary = scoreSession();
+
+  if (APP.mode === "premium") {
+    const reviewExpired = APP.state.reviewEndAt && nowMs() >= APP.state.reviewEndAt;
+    if (premiumExpired() || reviewExpired) {
+      return renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+    }
+  }
+
+  $("landing").classList.add("hidden");
+  $("examView").classList.add("hidden");
+  $("lockView").classList.add("hidden");
+  $("resultView").classList.remove("hidden");
+
+  $("resultName").textContent = APP.state.candidateName;
+  $("resultGrade").textContent = APP.state.gradeLevel;
+  $("resultScore").textContent = `${summary.correct}/${APP.state.questions.length}`;
+  $("resultPercent").textContent = `${summary.scorePct}%`;
+  $("resultClass").textContent = summary.classification;
+  $("metricCorrect").textContent = summary.correct;
+  $("metricWrong").textContent = summary.wrong;
+  $("metricUnanswered").textContent = summary.unanswered;
+  $("metricSubmitted").textContent = formatDateTime(APP.state.submittedAt);
+  $("resultTrigger").textContent = trigger === "manual"
+    ? "Submitted successfully."
+    : trigger === "timer"
+      ? "Auto-submitted when the personal timer reached 00:00."
+      : "Auto-submitted because the premium hard cutoff was reached.";
+
+  const reviewNote = APP.mode === "premium"
+    ? `Review access ends at ${formatDateTime(APP.state.reviewEndAt)}.`
+    : "Preview review remains available until you restart.";
+  $("reviewMeta").textContent = reviewNote;
+
+  $("reviewList").innerHTML = summary.items.map((item, idx) => {
+    const selectedLabel = item.unanswered ? "Unanswered" : `${String.fromCharCode(65 + item.selectedIndex)}. ${item.question.shuffledOptions[item.selectedIndex].text}`;
+    const correctLabel = `${String.fromCharCode(65 + item.question.correctOptionIndex)}. ${item.question.shuffledOptions[item.question.correctOptionIndex].text}`;
+    return `
+      <article class="reviewItem">
+        <h4>Question ${idx + 1}</h4>
+        <p>${item.question.question}</p>
+        <div class="choiceTag ${item.isCorrect ? "correct" : item.unanswered ? "missed" : "wrong"}">Your answer: ${selectedLabel}</div>
+        <div class="choiceTag correct">Correct answer: ${correctLabel}</div>
+        <p class="small"><strong>Explanation:</strong> ${item.question.explanation}</p>
+      </article>
+    `;
+  }).join("");
+
+  if (APP.mode === "premium") {
+    clearInterval(APP.reviewTimerId);
+    APP.reviewTimerId = setInterval(() => {
+      if (premiumExpired() || nowMs() >= APP.state.reviewEndAt) {
+        clearInterval(APP.reviewTimerId);
+        renderLock("This CBT session has expired.", "The review window is closed and the CBT is fully locked.");
+      } else {
+        $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+      }
+    }, 1000);
+    $("reviewCountdown").textContent = formatTime(APP.state.reviewEndAt - nowMs());
+    $("reviewCountdownWrap").classList.remove("hidden");
+  } else {
+    $("reviewCountdownWrap").classList.add("hidden");
+  }
+
+  $("restartPreview").classList.toggle("hidden", APP.mode !== "preview");
+  $("restartPreview").onclick = () => {
+    if (APP.mode !== "preview") return;
+    closeModal();
+    clearPreviewSession();
+    APP.state = null;
+    renderLanding('<div class="notice"><strong>Preview reset:</strong> you can start another attempt while attempts remain.</div>');
+  };
+}
+
+function resumeState() {
+  const saved = loadState();
+  if (!saved) return false;
+  APP.state = saved;
+
+  if (APP.mode === "premium" && premiumExpired()) {
+    return renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+  }
+
+  if (APP.state.examCompleted) {
+    return renderResults("manual");
+  }
+
+  renderExam();
+  return true;
+}
+
+function enforcePremiumEntryRules() {
+  if (APP.mode !== "premium") return false;
+  if (premiumExpired()) {
+    renderLock("This CBT session has expired.", "The official session cutoff time has passed.");
+    return true;
+  }
+  const existing = loadState();
+  if (existing?.examCompleted) {
+    APP.state = existing;
+    const reviewExpired = !existing.reviewEndAt || nowMs() >= existing.reviewEndAt || premiumExpired();
+    if (reviewExpired) {
+      renderLock("This attempt has already been used.", "The premium session has already been completed and cannot be reopened.");
+      return true;
+    }
+    renderResults("manual");
+    return true;
+  }
+  return false;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  $("appTitle").textContent = APP.config.platformHeader;
+  $("courseTitle").textContent = APP.config.courseTitle;
+  $("createdBy").textContent = APP.config.createdBy;
+  $("poweredBy").textContent = APP.config.poweredBy;
+  $("modeBadge").textContent = APP.mode === "preview" ? "Preview Version" : "Premium Version";
+  $("candidateMinutes").textContent = String(APP.config.candidateMinutes);
+  $("reviewMinutes").textContent = String(APP.config.reviewMinutes);
+  $("startBtn").onclick = startExam;
+  $("closeModalBtn").onclick = closeModal;
+  $("confirmSubmitBtn").onclick = () => submitExam("manual");
+
+  if (enforcePremiumEntryRules()) return;
+  if (resumeState()) return;
+
+  renderLanding();
+
+  history.pushState(null, "", location.href);
+  window.addEventListener("popstate", () => history.pushState(null, "", location.href));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && APP.state && !APP.state.examCompleted) tick();
+  });
+});
+</script>
+</body>
+</html>
